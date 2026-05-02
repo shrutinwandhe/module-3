@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>St. Xavier's College of Engineering</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --deep: #0d1f3c;
+    --gold: #c8922a;
+    --gold2: #e8b84b;
+    --white: #f8f6f1;
+    --muted: #b0bac8;
+    --card-bg: rgba(255,255,255,0.04);
+    --border: rgba(200,146,42,0.2);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-thumb { background:var(--gold); border-radius:3px; }
+ 
+  /* NAV */
+  nav {
+    position: sticky; top:0; z-index:100;
+    background: rgba(10,22,40,0.95);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 68px;
+  }
+  .nav-brand { display:flex; align-items:center; gap:14px; }
+  .nav-logo {
+    width:44px; height:44px;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Playfair Display',serif;
+    font-size:18px; color:var(--navy); font-weight:700;
+  }
+  .nav-title { font-family:'Playfair Display',serif; font-size:15px; line-height:1.3; }
+  .nav-title span {
+    display:block; font-size:11px;
+    font-family:'DM Sans',sans-serif;
+    color:var(--gold); font-weight:500;
+    letter-spacing:1.5px; text-transform:uppercase;
+  }
+  .nav-links { display:flex; align-items:center; gap:4px; }
+  .nav-links a {
+    color:var(--muted); padding:8px 14px; border-radius:6px;
+    text-decoration:none; font-size:14px; font-weight:500;
+    transition:all .2s; cursor:pointer;
+  }
+  .nav-links a:hover, .nav-links a.active-link {
+    color:var(--white); background:var(--card-bg);
+  }
+  .nav-btn {
+    background: linear-gradient(135deg,var(--gold),var(--gold2)) !important;
+    color:var(--navy) !important; padding:8px 18px !important; font-weight:600 !important;
+  }
+ 
+  /* PAGES */
+  .page { display:none; animation: pageIn .5s ease; }
+  .page.active { display:block; }
+  @keyframes pageIn {
+    from { opacity:0; transform:translateY(18px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+ 
+  /* HERO */
+  .hero {
+    min-height:92vh; position:relative;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center; overflow:hidden; padding:80px 20px;
+  }
+  .hero-bg {
+    position:absolute; inset:0;
+    background: linear-gradient(to bottom, rgba(10,22,40,.3) 0%, rgba(10,22,40,.7) 60%, var(--navy) 100%),
+                url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+  }
+  .hero-content { position:relative; z-index:1; max-width:820px; }
+  .hero-badge {
+    display:inline-block;
+    border:1px solid var(--gold); color:var(--gold);
+    font-size:12px; letter-spacing:2.5px; text-transform:uppercase;
+    padding:6px 18px; border-radius:30px; margin-bottom:28px;
+    background:rgba(200,146,42,0.08);
+  }
+  .hero h1 {
+    font-family:'Playfair Display',serif;
+    font-size: clamp(38px,6vw,72px);
+    line-height:1.1; margin-bottom:20px;
+  }
+  .hero h1 em { font-style:normal; color:var(--gold); }
+  .hero p {
+    font-size:18px; color:var(--muted);
+    max-width:540px; margin:0 auto 36px; line-height:1.7;
+  }
+  .hero-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .btn-primary {
+    padding:14px 32px;
+    background:linear-gradient(135deg,var(--gold),var(--gold2));
+    color:var(--navy); border:none; border-radius:8px;
+    font-size:15px; font-weight:600; cursor:pointer; transition:all .25s;
+  }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(200,146,42,.35); }
+  .btn-outline {
+    padding:14px 32px; background:transparent; color:var(--white);
+    border:1px solid rgba(255,255,255,.25); border-radius:8px;
+    font-size:15px; cursor:pointer; transition:all .25s;
+  }
+  .btn-outline:hover { border-color:var(--gold); color:var(--gold); }
+ 
+  /* STATS */
+  .stats {
+    background:rgba(200,146,42,.06);
+    border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+    display:flex; justify-content:center; flex-wrap:wrap;
+  }
+  .stat {
+    flex:1; min-width:140px; padding:28px 20px;
+    text-align:center; border-right:1px solid var(--border);
+    transition:background .2s;
+  }
+  .stat:last-child { border-right:none; }
+  .stat:hover { background:rgba(200,146,42,.1); }
+  .stat h2 { font-family:'Playfair Display',serif; font-size:36px; color:var(--gold); }
+  .stat p { font-size:12px; color:var(--muted); letter-spacing:1.5px; text-transform:uppercase; margin-top:4px; }
+ 
+  /* SECTION */
+  .section { position:relative; z-index:1; padding:80px 60px; max-width:1200px; margin:0 auto; }
+  .section-label {
+    display:inline-block; color:var(--gold);
+    font-size:11px; letter-spacing:3px; text-transform:uppercase;
+    margin-bottom:12px; font-weight:600;
+  }
+  .section h2 { font-family:'Playfair Display',serif; font-size:clamp(26px,3.5vw,42px); margin-bottom:14px; }
+  .section .lead { color:var(--muted); font-size:16px; line-height:1.7; max-width:620px; margin-bottom:48px; }
+ 
+  /* CARDS */
+  .cards-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:20px; }
+  .card {
+    background:var(--card-bg); border:1px solid var(--border);
+    border-radius:12px; padding:28px 22px; cursor:pointer; transition:all .3s;
+  }
+  .card:hover { transform:translateY(-6px); border-color:var(--gold); }
+  .card-icon { font-size:28px; margin-bottom:14px; }
+  .card h3 { font-size:15px; font-weight:600; margin-bottom:6px; }
+  .card p { font-size:13px; color:var(--muted); line-height:1.6; }
+ 
+  /* DEPT CARDS */
+  .dept-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:16px; }
+  .dept-card {
+    background:var(--card-bg); border:1px solid var(--border);
+    border-radius:12px; padding:24px 16px; text-align:center;
+    cursor:pointer; transition:all .3s;
+  }
+  .dept-card:hover { border-color:var(--gold); background:rgba(200,146,42,.08); transform:scale(1.04); }
+  .dept-card .d-icon { font-size:32px; margin-bottom:10px; }
+  .dept-card h4 { font-size:14px; font-weight:600; }
+ 
+  /* TWO COL */
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start; }
+  @media(max-width:768px) {
+    .two-col { grid-template-columns:1fr; }
+    .section { padding:60px 24px; }
+  }
+ 
+  /* DIVIDER */
+  .divider { height:1px; background:var(--border); margin:0 60px; }
+ 
+  /* FACULTY */
+  .faculty-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:20px; }
+  .faculty-card {
+    background:var(--card-bg); border:1px solid var(--border);
+    border-radius:12px; padding:24px 18px; text-align:center; transition:all .3s;
+  }
+  .faculty-card:hover { border-color:var(--gold); transform:translateY(-4px); }
+  .f-avatar {
+    width:64px; height:64px; border-radius:50%;
+    background:linear-gradient(135deg,var(--gold),var(--deep));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Playfair Display',serif; font-size:22px;
+    margin:0 auto 14px; border:2px solid var(--border);
+  }
+  .faculty-card h4 { font-size:15px; font-weight:600; }
+  .faculty-card .role { font-size:12px; color:var(--gold); margin-top:4px; font-weight:500; }
+  .faculty-card .spec { font-size:12px; color:var(--muted); margin-top:6px; }
+ 
+  /* DEPT HERO */
+  .dept-hero {
+    padding:70px 60px 50px;
+    background:linear-gradient(135deg,rgba(200,146,42,.08),transparent);
+    border-bottom:1px solid var(--border);
+  }
+  .dept-hero .breadcrumb { font-size:12px; color:var(--muted); margin-bottom:16px; }
+  .dept-hero .breadcrumb a { color:var(--gold); cursor:pointer; }
+  .dept-hero h1 { font-family:'Playfair Display',serif; font-size:clamp(28px,4vw,52px); margin-bottom:12px; }
+ 
+  /* TABLE */
+  .table-wrap { overflow-x:auto; border-radius:12px; border:1px solid var(--border); }
+  table { width:100%; border-collapse:collapse; }
+  th {
+    background:rgba(200,146,42,.12); color:var(--gold);
+    font-size:13px; font-weight:600; letter-spacing:1px; text-transform:uppercase;
+    padding:14px 16px; text-align:left; border-bottom:1px solid var(--border);
+  }
+  td { padding:12px 16px; font-size:14px; border-bottom:1px solid rgba(255,255,255,.04); }
+  tr:hover td { background:rgba(200,146,42,.04); }
+ 
+  /* FOOTER */
+  footer {
+    position:relative; z-index:1;
+    background:rgba(0,0,0,.4); border-top:1px solid var(--border); padding:20px 60px;
+  }
+  .footer-bottom {
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+  }
+  .footer-bottom p { font-size:12px; color:var(--muted); }
+  .footer-bottom span { color:var(--gold); }
+ 
+  /* LOGIN */
+  .login-wrap {
+    min-height:80vh; display:flex; align-items:center;
+    justify-content:center; padding:60px 20px;
+  }
+  .login-box {
+    background:var(--card-bg); border:1px solid var(--border);
+    border-radius:16px; padding:48px 40px;
+    width:100%; max-width:420px; text-align:center;
+  }
+  .login-box h2 { font-family:'Playfair Display',serif; font-size:28px; margin-bottom:8px; }
+  .login-box p { color:var(--muted); font-size:14px; margin-bottom:32px; }
+  .form-group { margin-bottom:18px; text-align:left; }
+  .form-group label {
+    display:block; font-size:12px; color:var(--muted);
+    letter-spacing:1.5px; text-transform:uppercase; margin-bottom:8px;
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    width:100%; background:var(--card-bg); border:1px solid var(--border);
+    border-radius:8px; padding:12px 14px; color:var(--white);
+    font-size:14px; font-family:'DM Sans',sans-serif;
+    transition:border-color .2s; resize:vertical;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    outline:none; border-color:var(--gold);
+  }
+ 
+  /* CONTACT */
+  .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+  @media(max-width:700px) { .contact-grid { grid-template-columns:1fr; } }
+  .contact-info-item { display:flex; gap:16px; align-items:flex-start; margin-bottom:28px; }
+  .c-icon {
+    width:44px; height:44px; flex-shrink:0;
+    background:rgba(200,146,42,.1); border:1px solid var(--border);
+    border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:18px;
+  }
+  .c-label { font-size:12px; color:var(--muted); letter-spacing:1px; text-transform:uppercase; margin-bottom:4px; }
+  .c-val { font-size:15px; font-weight:500; }
+</style>
+</head>
+<body>
+ 
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">X</div>
+    <div class="nav-title">St. Xavier's College of Engineering<span>Nagpur, Maharashtra · Est. 1984</span></div>
+  </div>
+  <div class="nav-links">
+    <a onclick="showPage('home')" id="nav-home" class="active-link">Home</a>
+    <a onclick="showPage('cs')" id="nav-cs">Departments</a>
+    <a onclick="showPage('contact')" id="nav-contact">Contact</a>
+    <a onclick="showPage('login')" class="nav-btn">Student Login</a>
+  </div>
+</nav>
+ 
+<!-- HOME PAGE -->
+<div id="home" class="page active">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge">NAAC A Grade Accredited Institution</div>
+      <h1>Engineering <em>Excellence</em><br>Since 1984</h1>
+      <p>Shaping visionary engineers through world-class research, innovation, and industry collaboration in the heart of Nagpur.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('cs')">Explore Departments</button>
+        <button class="btn-outline" onclick="showPage('contact')">Get In Touch</button>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="stats">
+    <div class="stat"><h2>40+</h2><p>Years Legacy</p></div>
+    <div class="stat"><h2>150+</h2><p>Faculty</p></div>
+    <div class="stat"><h2>98%</h2><p>Placement Rate</p></div>
+    <div class="stat"><h2>6</h2><p>Departments</p></div>
+  </div>
+ 
+  <div class="section">
+    <span class="section-label">About the Institution</span>
+    <h2>About St. Xavier's College of Engineering</h2>
+    <p class="lead">St. Xavier's College of Engineering, Nagpur, established in 1984, is a premier institution committed to academic excellence, innovation, and all-round development. Affiliated to Nagpur University and NAAC 'A' Grade accredited.</p>
+  </div>
+ 
+  <div class="divider"></div>
+ 
+  <div class="section">
+    <span class="section-label">Academic Divisions</span>
+    <h2>Explore Our Departments</h2>
+    <p class="lead">Six specialized engineering departments offering undergraduate and postgraduate programs.</p>
+    <div class="dept-cards">
+      <div class="dept-card" onclick="showPage('cs')"><div class="d-icon">💻</div><h4>Computer Science</h4></div>
+      <div class="dept-card" onclick="showPage('cs')"><div class="d-icon">📡</div><h4>Information Technology</h4></div>
+      <div class="dept-card" onclick="showPage('cs')"><div class="d-icon">⚙️</div><h4>Mechanical</h4></div>
+      <div class="dept-card" onclick="showPage('cs')"><div class="d-icon">🏗️</div><h4>Civil Engineering</h4></div>
+      <div class="dept-card" onclick="showPage('cs')"><div class="d-icon">⚡</div><h4>Electrical</h4></div>
+      <div class="dept-card" onclick="showPage('cs')"><div class="d-icon">🔌</div><h4>Electronics &amp; TC</h4></div>
+    </div>
+  </div>
+ 
+  <div class="divider"></div>
+ 
+  <div class="section">
+    <span class="section-label">Campus Facilities</span>
+    <h2>World-Class Infrastructure</h2>
+    <p class="lead">Purpose-built facilities designed to support academic excellence, research, and holistic development.</p>
+    <div class="cards-grid">
+      <div class="card"><div class="card-icon">🔬</div><h3>Advanced Research Labs</h3><p>Fully equipped labs for AI, robotics, embedded systems &amp; more.</p></div>
+      <div class="card"><div class="card-icon">📚</div><h3>Central Library</h3><p>1,00,000+ volumes, e-journals, and digital repositories.</p></div>
+      <div class="card"><div class="card-icon">🏠</div><h3>Hostel Facilities</h3><p>Separate hostels for boys and girls with 24×7 security.</p></div>
+      <div class="card"><div class="card-icon">🎓</div><h3>Smart Classrooms</h3><p>ICT-enabled rooms with interactive boards and projectors.</p></div>
+    </div>
+  </div>
+</div>
+ 
+<!-- CS DEPARTMENT PAGE -->
+<div id="cs" class="page">
+  <div class="dept-hero">
+    <div class="breadcrumb"><a onclick="showPage('home')">Home</a> › Departments › Computer Science</div>
+    <h1>Computer Science &amp; Engineering</h1>
+  </div>
+ 
+  <div class="section">
+    <div class="two-col" style="margin-bottom:64px;">
+      <div>
+        <span class="section-label">Our Vision</span>
+        <h2>Excellence in Computing Education</h2>
+        <p style="color:var(--muted);line-height:1.8;font-size:14px;margin-bottom:16px;">The CS&amp;E department advances technology through world-class education, cutting-edge research, and meaningful industry collaboration.</p>
+      </div>
+      <div class="cards-grid" style="grid-template-columns:1fr 1fr;">
+        <div class="card" style="text-align:center;"><h2 style="font-family:'Playfair Display',serif;color:var(--gold);font-size:32px;">480</h2><p>Students Enrolled</p></div>
+        <div class="card" style="text-align:center;"><h2 style="font-family:'Playfair Display',serif;color:var(--gold);font-size:32px;">28</h2><p>Faculty Members</p></div>
+        <div class="card" style="text-align:center;"><h2 style="font-family:'Playfair Display',serif;color:var(--gold);font-size:32px;">12</h2><p>Research Labs</p></div>
+        <div class="card" style="text-align:center;"><h2 style="font-family:'Playfair Display',serif;color:var(--gold);font-size:32px;">100%</h2><p>Placement (5yr)</p></div>
+      </div>
+    </div>
+ 
+    <span class="section-label">Faculty Directory</span>
+    <h2 style="margin-bottom:32px;">Meet Our Experts</h2>
+    <div class="faculty-grid" style="margin-bottom:60px;">
+      <div class="faculty-card"><div class="f-avatar">S</div><h4>Dr. Shilpa Raut</h4><div class="role">Head of Department</div><div class="spec">AI · NLP</div></div>
+      <div class="faculty-card"><div class="f-avatar">W</div><h4>Prof. V. Wankhede</h4><div class="role">Associate Professor</div><div class="spec">Data Science · Big Data</div></div>
+      <div class="faculty-card"><div class="f-avatar">P</div><h4>Dr. A. Patil</h4><div class="role">Associate Professor</div><div class="spec">Cyber Security · Networks</div></div>
+      <div class="faculty-card"><div class="f-avatar">S</div><h4>Prof. R. Singh</h4><div class="role">Assistant Professor</div><div class="spec">OS · Cloud</div></div>
+      <div class="faculty-card"><div class="f-avatar">M</div><h4>Dr. N. Mishra</h4><div class="role">Professor</div><div class="spec">ML · Computer Vision</div></div>
+      <div class="faculty-card"><div class="f-avatar">K</div><h4>Prof. S. Kulkarni</h4><div class="role">Assistant Professor</div><div class="spec">Software Engineering</div></div>
+    </div>
+ 
+    <span class="section-label">Class Schedule</span>
+    <h2 style="margin-bottom:24px;">Semester Timetable – Third Year</h2>
+    <div class="table-wrap" style="margin-bottom:60px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Day</th><th>9–10</th><th>10–11</th><th>11–12</th><th>12–1</th><th>2–3</th><th>3–4</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Monday</strong></td><td>Data Structures</td><td>AI</td><td>Networks</td><td>Soft. Engg.</td><td>Lab: DS</td><td>Lab: DS</td></tr>
+          <tr><td><strong>Tuesday</strong></td><td>AI</td><td>Data Structures</td><td>Soft. Engg.</td><td>SMP</td><td>Lab: CN</td><td>Lab: CN</td></tr>
+          <tr><td><strong>Wednesday</strong></td><td>Networks</td><td>Soft. Engg.</td><td>SMP</td><td>Data Structures</td><td>—</td><td>—</td></tr>
+          <tr><td><strong>Thursday</strong></td><td>OS</td><td>Networks</td><td>Data Structures</td><td>AI</td><td>Lab: OS</td><td>Lab: OS</td></tr>
+          <tr><td><strong>Friday</strong></td><td>Data Structures</td><td>AI</td><td>Networks</td><td>OS</td><td>Project</td><td>Project</td></tr>
+        </tbody>
+      </table>
+    </div>
+ 
+    <span class="section-label">Research Focus</span>
+    <h2 style="margin-bottom:32px;">Current Research Areas</h2>
+    <div class="cards-grid">
+      <div class="card"><div class="card-icon">🤖</div><h3>Artificial Intelligence</h3><p>Deep learning, NLP, computer vision and autonomous systems.</p></div>
+      <div class="card"><div class="card-icon">📊</div><h3>Data Science</h3><p>Big data pipelines, predictive models, and visual analytics.</p></div>
+      <div class="card"><div class="card-icon">🔐</div><h3>Cyber Security</h3><p>Penetration testing, cryptography, and network forensics.</p></div>
+      <div class="card"><div class="card-icon">🌐</div><h3>Internet of Things</h3><p>Smart sensors, embedded systems, and IoT architectures.</p></div>
+    </div>
+  </div>
+ 
+  <footer>
+    <div class="footer-bottom">
+      <p>© 2026 <span>CS Department, St. Xavier's College of Engineering, Nagpur</span>. All rights reserved.</p>
+      <a onclick="showPage('home')" style="color:var(--gold);font-size:13px;cursor:pointer;">← Back to Home</a>
+    </div>
+  </footer>
+</div>
+ 
+<!-- CONTACT PAGE -->
+<div id="contact" class="page">
+  <div class="dept-hero">
+    <div class="breadcrumb"><a onclick="showPage('home')">Home</a> › Contact</div>
+    <h1>Get In Touch</h1>
+  </div>
+  <div class="section">
+    <div class="contact-grid">
+      <div>
+        <span class="section-label">Contact Information</span>
+        <h2 style="margin-bottom:32px;">Reach Us</h2>
+        <div class="contact-info-item">
+          <div class="c-icon">📍</div>
+          <div><div class="c-label">Address</div><div class="c-val">St. Xavier's College of Engineering, Nagpur, Maharashtra – 440001</div></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="c-icon">📞</div>
+          <div><div class="c-label">Phone</div><div class="c-val">+91-712-000-0000</div></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="c-icon">✉️</div>
+          <div><div class="c-label">Email</div><div class="c-val">info@sxce.ac.in</div></div></div>
+        <div class="contact-info-item">
+          <div class="c-icon">🌐</div>
+          <div><div class="c-label">Website</div><div class="c-val">www.sxce.ac.in</div></div>
+        </div></div><div>
+        <span class="section-label">Send a Message</span>
+        <h2 style="margin-bottom:32px;">Enquiry Form</h2>
+        <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your full name"></div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+        <div class="form-group"><label>Subject</label><input type="text" placeholder="Subject"></div>
+        <div class="form-group"><label>Message</label><textarea rows="4" placeholder="Your message..."></textarea></div>
+        <button class="btn-primary" style="width:100%;" onclick="alert('Message sent! We will get back to you shortly.')">Send Message</button>
+      </div></div></div><footer>
+    <div class="footer-bottom">
+      <p>© 2026 <span>St. Xavier's College of Engineering, Nagpur</span>. All rights reserved.</p>
+      <a onclick="showPage('home')" style="color:var(--gold);font-size:13px;cursor:pointer;">← Back to Home</a>
+    </div></footer></div>
+<!-- LOGIN PAGE -->
+<div id="login" class="page">
+  <div class="login-wrap">
+    <div class="login-box">
+      <h2>Student Portal</h2>
+      <p>Sign in with your college credentials to access your dashboard.</p>
+      <div class="form-group"><label>Username / Roll No.</label><input type="text" placeholder="e.g. 2024CSE001"></div>
+      <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••"></div>
+      <button class="btn-primary" style="width:100%;margin-top:8px;" onclick="alert('Login functionality requires backend integration.')">Login to Portal</button>
+      <p style="margin-top:16px;font-size:13px;color:var(--muted);">
+        Forgot password? <a href="#" style="color:var(--gold);">Reset here</a>
+      </p></div></div></div>
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active-link'));
+    const map = {home:'nav-home', cs:'nav-cs', contact:'nav-contact'};
+    if (map[id]) document.getElementById(map[id]).classList.add('active-link');
+  }
+</script></body>
+</html>
